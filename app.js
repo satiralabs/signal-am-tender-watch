@@ -56,7 +56,22 @@ function makeNotices(){
 }
 
 let tenders = makeNotices();
-let profile = {cats:["Office supplies","IT equipment"],region:"Addis Ababa",ceiling:100000};
+const PROFILE_KEY="signal-am-profile-v1";
+function normalizeProfile(raw){
+  const cats=Array.isArray(raw&&raw.cats)?raw.cats.filter(c=>CATEGORIES.includes(c)):[];
+  return {cats:cats.length?cats:["Office supplies","IT equipment"],
+    region:REGIONS.includes(raw&&raw.region)?raw.region:"Addis Ababa",
+    ceiling:Number.isFinite(raw&&raw.ceiling)&&raw.ceiling>=0?Math.round(raw.ceiling):100000};
+}
+function loadProfile(){
+  try{return normalizeProfile(JSON.parse(localStorage.getItem(PROFILE_KEY)||"null"));}
+  catch(e){return normalizeProfile(null);}
+}
+function saveProfile(){
+  try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));return true;}
+  catch(e){return false;}
+}
+let profile = loadProfile();
 let lang = "en";
 const filters = {fits:false,week:false,watch:false,category:""};
 const WATCH_KEY="signal-am-watchlist-v1";
@@ -368,7 +383,7 @@ function wire(){
     profile.cats=[...$("profile-cats").querySelectorAll("input:checked")].map(i=>i.value);
     profile.region=$("profile-region").value;
     profile.ceiling=parseInt($("profile-ceiling").value,10)||0;
-    $("profile-form").hidden=true;render();
+    $("profile-form").hidden=true;saveProfile();render();
   });
   const ta=$("paste-text"),btn=$("paste-extract");
   ta.addEventListener("input",()=>{

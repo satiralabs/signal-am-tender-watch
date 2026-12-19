@@ -66,4 +66,4 @@ and fit checklist).
   this repo. Re-upload fresh for the HackerSquad field on 20 December.
 - [ ] Private redacted Nexus dashboard screenshot
 - [ ] Amharic fluent review, or ship English-first with draft label
-- [ ] Submit on HackerSquad by 21 December 10:59 EAT, target 20 December
+- [ ] Submit on HackerSquad by 21 December 07:59 EAT, target 20 December
