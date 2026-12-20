@@ -19,10 +19,11 @@ open. Blocking gaps are named before you spend on the bid.
 
 ## Run
 
+Live: https://abenih.github.io/signal-am-tender-watch/
 Open `index.html`, or serve the folder: `python3 -m http.server 8414`.
-Tests: `node --test tests/parser.test.js tests/watchlist.test.js`
-(17 tests, no dependencies: 9 parser, 8 watchlist, calendar export
-and fit checklist).
+Tests: `node --test tests/*.test.js`
+(19 tests, no dependencies: 9 parser, 8 watchlist, calendar export,
+fit checklist and profile persistence).
 
 ![Deadline board](shots/fireworks-desktop.png)
 
